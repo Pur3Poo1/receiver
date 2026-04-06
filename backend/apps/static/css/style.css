@@ -1,0 +1,801 @@
+/* Шрифты */
+
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('../fonts/IBMPlexSans-Regular.woff2') format('woff2'),
+        url('../fonts/IBMPlexSans-Regular.woff') format('woff'),
+        url('../fonts/IBMPlexSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('../fonts/IBMPlexSans-Medium.woff2') format('woff2'),
+        url('../fonts/IBMPlexSans-Medium.woff') format('woff'),
+        url('../fonts/IBMPlexSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* IBM Plex Mono - для числовых значений */
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/IBMPlexMono-Medium.woff2') format('woff2'),
+        url('../fonts/IBMPlexMono-Medium.ttf') format('truetype'),
+        url('../fonts/IBMPlexMono-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/IBMPlexMono-SemiBold.woff2') format('woff2'),
+         url('../fonts/IBMPlexMono-SemiBold.ttf') format('truetype'),
+        url('../fonts/IBMPlexMono-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/IBMPlexMono-Regular.woff2') format('woff2'),
+        url('../fonts/IBMPlexMono-Regular.ttf') format('truetype'),
+        url('../fonts/IBMPlexMono-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Переменные */
+
+:root {
+  --color-base-light: #fff;
+  --color-text-primary: #000;
+  --color-text-secondary: #999898;
+  --color-accent-primary: #4648FA;
+  --color-border-primary: #E6E6E6;
+  --color-bg-primary: #F5F5F5;
+  --radius-primary: 20px;
+}
+
+/* Общее */
+
+/* ==================== БАЗОВЫЕ СТИЛИ ==================== */
+
+/* Сброс стандартных стилей и базовая настройка */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1rem;
+  user-select: none;
+}
+
+a {
+  text-decoration: none;
+  display: block;
+}
+
+span {
+  display: inline-block;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.container {
+  height: 100vh;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.d-none {
+  display: none !important;
+}
+
+/* ==================== БАЗОВЫЕ СТИЛИ ==================== */
+
+
+/* ==================== СТРАНИЦЫ НАВИГАЦИИ И ВЫБОРА ФАЙЛОВ ==================== */
+
+/* Общая структура */
+
+.panel-actions {
+  width: 100%;
+  height: 100%;
+  background: var(--color-base-light);
+  border-radius: var(--radius-primary);
+  border: 1px solid var(--color-border-primary);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.panel-actions__title {
+  font-weight: 400;
+  font-size: 3.75rem;
+  line-height: 120%;
+  margin-bottom: 30px;
+}
+
+.panel-actions__form {
+  display: flex;
+}
+
+/* Навигационная панель с индикаторами шагов */
+
+.panel-nav {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: calc(100% - 50px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-nav__item {
+  width: calc((100% - 10px) / 2);
+}
+
+.panel-nav__bg {
+  width: 100%;
+  height: 15px;
+  background-color: var(--color-bg-primary);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-nav__bg_active {
+  background-color: var(--color-accent-primary);
+  background-image: 
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      rgb(255, 255, 255) 49%, 
+      rgb(255, 255, 255) 51%, 
+      transparent 52%
+    );
+  background-size: 10px 10px;
+}
+
+.panel-nav__title {
+  font-size: 1.25rem;
+}
+
+.panel-nav__title_active {
+  color: var(--color-accent-primary);
+}
+
+/* Кнопка */
+
+.panel-actions__btn {
+  width: 400px;
+  height: 80px;
+  background: var(--color-accent-primary);
+  color: var(--color-base-light);
+  font-size: 1.375rem;
+  border-radius: var(--radius-primary);
+}
+
+.panel-actions__btn:hover {
+  filter: brightness(90%);
+}
+
+select {
+  border: 1px solid var(--color-border-secondary);
+  height: 60px;
+  min-width: 300px;
+  padding: 10px 20px 10px 25px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  position: relative;
+  background: url('../img/arrow.svg') no-repeat right 20px center;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+select:focus {
+  outline: 2px solid var(--color-accent-primary);
+}
+
+/* Кастомные селекты */
+
+.panel-actions__select {
+  width: 400px;
+  height: 80px;
+  border-radius: var(--radius-primary);
+  border: 1px solid var(--covar(--color-border-primary)lor-border-primary);
+  padding: 5px 50px 5px 30px;
+  background: 
+    url('../img/arrow-down.svg') no-repeat right 25px center,
+    var(--color-bg-primary);
+  transition: outline-color 0.5s ease;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  outline: transparent;
+}
+
+.arrow-up {
+  background: 
+  url('../img/arrow-up.svg') no-repeat right 25px center,
+  var(--color-bg-primary);
+}
+
+.custom-select-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.panel-actions__select.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-actions__select.custom-select-trigger.focused {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-color: var(--color-accent-primary);
+}
+
+.selected-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.custom-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-primary);
+  z-index: 1000;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.custom-select-wrapper.open .custom-options {
+  display: block;
+}
+
+.custom-option {
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.custom-option.selected {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.custom-option:hover {
+  background: var(--color-accent-primary);
+  color: var(--color-base-light);
+  border: none;
+}
+
+.hidden-select {
+  display: none;
+}
+
+/* ==================== ГЛАВНАЯ СТРАНИЦА ==================== */
+
+/* Основная структура */
+
+.main {
+  width: calc(100% - 550px - 10px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+}
+
+/* Блок характеристик запуска и времени */
+
+.main__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.block-h {
+  border-radius: var(--radius-primary);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc((100% - 20px)/3);
+}
+
+.launch-specs { 
+  background: var(--color-accent-primary);
+  padding: 25px;
+  position: relative;
+}
+
+.launch-specs::before { 
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -15px;
+  background: url('../img/circle-gr.svg') no-repeat;
+  width: 160px;
+  height: 160px;
+}
+
+.launch-specs::after {  
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  background: url('../img/circle.svg') no-repeat;
+  width: 95px;
+  height: 95px;
+}
+
+.launch-specs__start { 
+  color: var(--color-base-light);
+  font-size: 1.125rem;
+  font-family: 'IBM Plex Mono', sans-serif;
+}
+
+.launch-specs__config { 
+  color: var(--color-base-light);
+  opacity: 0.8;
+  font-size: 1.375rem;
+  line-height: 1.875rem;
+  max-width: 360px;
+  font-weight: normal;
+}
+
+.time { 
+  background: var(--color-base-light);
+  padding: 20px 20px 25px 25px;
+  border: 1px solid var(--color-border-primary);
+}
+
+.time__head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.time__text { 
+  font-size: 1.25rem;
+  line-height: 110%;
+  margin-right: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.time__format { 
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  border-radius: 50px;
+  border: 1px solid var(--color-border-primary);
+  height: 40px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.time__value { 
+  font-size: 4.375rem;
+  line-height: 4.6rem;
+  font-family: 'IBM Plex Mono', sans-serif;
+  letter-spacing: -3.5px;
+}
+
+/* Область выбора параметров и блок графиков */
+
+.graphics { 
+  height: calc(100% - 210px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-base-light);
+  border-radius: var(--radius-primary);
+  border: 1px solid var(--color-border-primary);
+  padding: 25px;
+}
+
+.axis-params { 
+  margin-bottom: 25px;
+}
+
+.axis-params__list { 
+  display: flex;
+  align-items: center;
+}
+
+.axis-params__item { 
+  position: relative;
+  cursor: pointer;
+  height: 70px;
+  padding: 0 30px 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 50px;
+  transition: 0.2s;
+}
+
+.axis-params__item:not(:last-child) { 
+  margin-right: 40px;
+}
+
+.axis-params__item::before {
+  position: absolute;
+  content: '';
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: 
+    url('../img/pattern-bg.svg') center/30px 30px no-repeat,
+    var(--dynamic-bg-color, #E0D258);
+}
+
+.axis-params__item:hover { 
+  background-color: var(--dynamic-bg-color-rgba);
+}
+
+.axis-params__name { 
+  font-size: 1.25rem;
+  padding-left: 48px;
+}
+
+.axis-params__ed { 
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  padding-left: 48px;
+}
+
+.axis-params__item_active { 
+  background: var(--dynamic-bg-color-rgba);
+}
+
+.graphics__list { 
+  height: calc(100% - 95px);
+  width: 100%;
+}
+
+.graphics__item { 
+  width: 100%;
+  height: calc((100% - 25px)/2);
+  #background: var(--color-bg-primary);
+}
+
+.graphics__item:not(:last-child) { 
+  margin-bottom: 25px;
+}
+/* Область выбора параметров и блок графиков */
+
+
+
+/* Боковая панель с таблицей полетных событий */
+.table-block {
+  width: 550px;
+  overflow-y: hidden;
+}
+
+.flight-events {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 0 10px;
+  margin-top: -10px;
+  margin-bottom: -10px; 
+}
+
+.flight-events thead tr {
+  background: var(--color-base-light);
+  border-radius: var(--radius-primary);
+}
+
+.flight-events th {
+  padding: 16px 20px;
+  text-align: center;
+  border: 1px solid var(--color-border-primary);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  font-weight: normal;
+  line-height: 120%;
+}
+
+.flight-events th:first-child {
+  text-align: left;
+}
+
+.flight-events th:not(:first-child) {
+  border-left: none;
+}
+
+.flight-events th:not(:last-child) {
+  border-right: none;
+}
+
+.flight-events th:first-child {
+  border-top-left-radius: var(--radius-primary);
+  border-bottom-left-radius: var(--radius-primary);
+}
+
+.flight-events th:last-child {
+  border-top-right-radius: var(--radius-primary);
+  border-bottom-right-radius: var(--radius-primary);
+}
+
+.flight-events tbody {
+  background: var(--color-base-light);
+}
+
+.flight-events tbody td {
+  padding: 16px 20px;
+  text-align: center;
+  border: 1px solid var(--color-border-primary);
+  font-size: 1.125rem;
+  font-weight: normal;
+  font-family: 'IBM Plex Mono', sans-serif;
+  line-height: 120%;
+}
+
+.flight-events tbody .flight-events__name {
+  text-align: left;
+  font-size: 1.25rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  padding-right: 0;
+}
+
+.flight-events tbody .flight-events__name span {
+  margin-bottom: 5px;
+}
+
+.flight-events tbody .flight-events__name p {
+  font-size: 1rem;
+  line-height: 110%;
+  color: var(--color-text-secondary);
+  max-width: 230px;
+}
+
+.flight-events__real-time span {
+  width: 125px;
+  padding: 10px 8px;
+  min-height: 40px;
+  border-radius: 50px;
+  border: 1px solid var(--color-border-primary);
+  position: relative;
+}
+
+.flight-events__real-time_empty span::before {
+  position: absolute;
+  content: '';
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 1px;
+  background: var(--color-text-primary);
+  transform: translate(-50%, -50%);
+}
+
+.flight-events tbody td:not(:first-child) {
+  border-left: none;
+}
+
+.flight-events tbody td:not(:last-child) {
+  border-right: none;
+}
+
+.flight-events tbody td:first-child {
+  border-top-left-radius: var(--radius-primary);
+  border-bottom-left-radius: var(--radius-primary);
+}
+
+.flight-events tbody td:last-child {
+  border-top-right-radius: var(--radius-primary);
+  border-bottom-right-radius: var(--radius-primary);
+}
+
+#Last
+.flight-events tbody tr:last-child {
+  background: var(--color-accent-primary);
+}
+
+#Last
+.flight-events tbody tr:last-child td {
+  border: none;
+  color: var(--color-base-light);
+}
+
+#LAST
+.flight-events tbody tr:last-child .flight-events__real-time_empty span::before {
+  background: var(--color-base-light);
+}
+
+#last
+.flight-events tbody tr:last-child .flight-events__name p {
+  color: var(--color-base-light);
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.flight-event__active {
+    background: var(--color-accent-primary);
+}
+.flight-event__active td {
+  border: none !important;
+  color: var(--color-base-light);
+}
+.flight-event__active .flight-events__name p {
+  color: var(--color-base-light) !important;
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+
+/* Боковая панель с таблицей полетных событий */
+
+.debugging__btn {
+  margin-right: 15 px;
+  padding: 5px 5px;
+  color: var(--color-base-light);
+  background: var(--color-accent-primary);
+  border: 0; 
+  font-size: 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.5s;
+  justify-content: center;
+  align-items: center;
+}
+
+.debugging__text {
+  margin: 15px 15px;
+}
+
+/* ==================== АДАПТИВНАЯ ВЕРСТКА ==================== */
+/* Медиазапросы для различных разрешений экрана */
+
+/* Мониторы ≥2560px */
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+  .block-h {
+    height: 240px;
+  }
+  .graphics {
+    height: calc(100% - 250px);
+  }
+  .main {
+    width: calc(100% - 720px - 10px);
+  }
+  .table-block {
+    width: 720px;
+  }
+  .flight-events tbody .flight-events__name span {
+    margin-bottom: 8px;
+  }
+}
+
+/* Мониторы ≤1920px  */
+
+@media screen and (max-width: 1920px) {
+  html {
+    font-size: 15px;
+  }
+  .time__value {
+    font-size: 4rem;
+  }
+}
+
+/* Мониторы ≤1600px */
+
+@media screen and (max-width: 1600px) {
+  html {
+    font-size: 14px;
+  }
+  .main {
+    width: calc(100% - 490px - 10px);
+  }
+  .time__value {
+    font-size: 4rem;
+  }
+  .table-block {
+    width: 490px;
+  }
+}
+
+/* Мониторы ≤1440px */
+
+@media screen and (max-width: 1440px) {
+  html {
+    font-size: 12px;
+  }
+  .panel-actions__btn,
+  .panel-actions__select  { 
+    width: 360px;
+    height: 70px;
+  }
+  .main {
+    width: calc(100% - 450px - 10px);
+  }
+  .block-h {
+    height: 180px;
+  }
+  .graphics {
+    height: calc(100% - 190px);
+  }
+  .launch-specs {
+    padding: 20px;
+  }
+  .time {
+    padding: 20px;
+  }
+  .time__text {
+    margin-right: 20px;
+  }
+  .axis-params__item:not(:last-child) {
+    margin-right: 20px;
+  }
+  .axis-params__item {
+    padding: 0 20px 0 15px;
+  }
+  .table-block {
+    width: 450px;
+  }
+  .launch-specs::before {
+    right: -67px;
+    background-size: 60%;
+  }
+  .launch-specs::after {
+    bottom: -59px;
+    right: -60px;
+    background-size: 40%;
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>  
+{% load static %}
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <meta charset="UTF-8"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Главная</title> 
+</head>
+<body>  
+    <div class="container">
+        <div class="main">
+            <div class="main__header">
+                <div class="block-h launch-specs">
+                    <div class="launch-specs__start"></div>
+                    <div class="launch-specs__config"></div>
+                </div>
+                <div class="block-h time time_current">
+                    <div class="time__head">
+                        <span class="time__text">Время МСК</span>
+                        <span class="time__format">чч:мм:сс</span>
+                    </div>
+                    <div id="time" class="time__value">
+                        08:48:26
+                    </div>
+                </div>
+                <div class="block-h time time_countdown">
+                    <div class="time__head">
+                        <span class="time__text">Оставшееся время до пуска</span>
+                        <span class="time__format">чч:мм:сс</span>
+                    </div>
+                    <div id="time_to_pusk" class="time__value"></div>
+                </div>
+                <div class="block-h time time_flight d-none">
+                    <div class="time__head">
+                        <span class="time__text">Полетное время</span>
+                        <span class="time__format">секунды</span>
+                    </div>
+                    <div id="launch-time" class="time__value">
+                        500.3
+                    </div>
+                </div>            
+            </div>
+            <div class="graphics">
+                <div class="axis-params">
+                    <div class="axis-params__list">
+                        <!-- <div class="axis-params__item">
+                            <p class="axis-params__name">Тангаж</p>
+                            <span class="axis-params__ed">градус</span>
+                        </div>
+                        <div class="axis-params__item axis-params__item_active">
+                            <p class="axis-params__name">Рыскание</p>
+                            <span class="axis-params__ed">градус</span>
+                        </div>
+                        <div class="axis-params__item">
+                            <p class="axis-params__name">Вращение</p>
+                            <span class="axis-params__ed">градус</span>
+                        </div>
+                        <div class="axis-params__item">
+                            <p class="axis-params__name">Осевая перегрузка</p>
+                            <span class="axis-params__ed">градус</span>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="graphics__list">
+                    <div class="graphics__item">
+                        <canvas id="canvas_big_graph" class="chart-canvas"></canvas>
+                    </div>
+                    <div class="graphics__item">
+                        <canvas id="canvas_small_graph" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-block">
+            <table class="flight-events">
+                <thead>
+                    <tr>
+                        <th>Событие</th>
+                        <th>Реальное<br>время</th>
+                        <th>Расчетное<br>время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div id="testDiv" style="display: none;">
+        <h1 class="debugging__text">Скачать логи:</h1>
+        <button class="debugging__btn" id="downloadWSLogReceived">Полученные WS сообщения</button>
+        <button class="debugging__btn" id="downloadConsoleLog">Полные логи консоли</button>
+    </div>
+    <script>
+        window.objectName = JSON.parse('{{ objectNameJson|escapejs}}');
+        window.objectIndex = JSON.parse('{{ objectIndexJson|escapejs }}');
+        window.objectFormat = JSON.parse('{{ objectFormatJson|escapejs }}');
+        window.objectType = JSON.parse('{{ objectTypeJson|escapejs }}');
+        window.A0 = JSON.parse('{{ A0Json|escapejs }}');
+        window.A1 = JSON.parse('{{ A1Json|escapejs }}');
+        window.paramDimension = JSON.parse('{{ paramDimensionJson|escapejs }}');
+
+        window.headerSeans = JSON.parse('{{ headerSeansJson|escapejs}}');
+        window.seansObjectShortName = JSON.parse('{{ seansObjectShortNameJson|escapejs }}');
+        window.objectA0 = JSON.parse('{{ objectA0Json|escapejs }}');
+        window.objectA1 = JSON.parse('{{ objectA1Json|escapejs }}');
+        window.objectColour = JSON.parse('{{ objectColourJson|escapejs}}');
+        window.seansObjectName = JSON.parse('{{ seansObjectNameJson|escapejs }}');
+        window.objectMeasureUnit = JSON.parse('{{ objectMeasureUnitJson|escapejs }}');
+        window.eventCode = JSON.parse('{{ eventCodeJson|escapejs }}');
+        window.eventTime = JSON.parse('{{ eventTimeJson|escapejs }}');
+        window.eventNumbers = JSON.parse('{{ eventNumbersJson|escapejs }}');
+        window.eventName = JSON.parse('{{ eventNameJson|escapejs }}');
+        window.seansParamIndexes = JSON.parse('{{ seansParamIndexesJson|escapejs }}');
+        window.seansEventIndexes = JSON.parse('{{ seansEventIndexesJson|escapejs }}');
+        window.WSIp = '{{ WSIp }}';
+        window.WSPort = '{{ WSPort }}';
+        window.seansFileName = '{{ seansFileName }}';
+        window.sessFileName = '{{ sessFileName }}';
+        window.MEDIA_URL = '{{ MEDIA_URL }}';
+    </script>
+<!--    <script src="{%static 't_us/scripts/passportTableView.js'%}" charset='ibm866'></script> -->
+    <script src="{%static 'scripts/utility.js'%}"></script>
+    <script src="{%static 'scripts/charts.js'%}"></script>
+    <script src="{%static 'scripts/tableFormation.js'%}"></script>
+    <script src="{%static 'scripts/headerFormation.js'%}"></script>
+    <script src="{%static 'scripts/readFromWebSocketServer.js'%}"></script>
+    <script src="{%static 'scripts/stopThread.js'%}"></script>
+</body>
+</html>

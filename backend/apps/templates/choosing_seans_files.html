@@ -1,0 +1,67 @@
+<!DOCTYPE html>  
+{% load static %}
+<html lang="ru">
+<head>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <meta charset="UTF-8"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Выбор файлов</title> 
+</head>
+<body>
+    <div class="container">
+        <div class="panel-actions">
+            <div class="panel-nav">
+                <div class="panel-nav__item">
+                    <div class="panel-nav__bg panel-nav__bg_active"></div>
+                    <p class="panel-nav__title panel-nav__title_active">1. Навигация</p>
+                </div>
+                <div class="panel-nav__item">
+                    <div class="panel-nav__bg panel-nav__bg_active"></div>
+                    <p class="panel-nav__title panel-nav__title_active">2. Выбор файлов</p>
+                </div>
+            </div>
+            <h1 class="panel-actions__title">Выбор файлов</h1>
+            <form action="/decrypt_us0_stream/" method="POST" class="panel-actions__form">
+                {% csrf_token %}
+                <div class="panel-actions__selects">
+                    <div class="custom-select-wrapper">
+                        <div class="panel-actions__select custom-select-trigger" data-select-name="seansTxtFile">
+                            <span class="selected-value">Выберите файл</span>
+                        </div>
+                        <div class="custom-options">
+                            {% for file in seansFiles %} 
+                            <div class="custom-option" data-value="{{ file }}">{{ file }}</div>
+                            {% endfor %} 
+                        </div>
+                        <select name="seansTxtFile" class="hidden-select" name="seansTxtFile" id="select-text-file">
+                            {% for file in seansFiles %}
+                            <option value="{{ file }}">{{ file }}</option>
+                            {% endfor %} 
+                        </select>
+                    </div>
+                    <div class="custom-select-wrapper">
+                        <div class="panel-actions__select custom-select-trigger" data-select-name="parUs0File">
+                            <span class="selected-value">Выберите файл</span>
+                        </div>
+                        <div class="custom-options">
+                            {% for file in parUs0Files %} 
+                            <div class="custom-option" data-value="{{ file }}">{{ file }}</div>
+                            {% endfor %} 
+                        </div>
+                        <select name="parUs0File" class="hidden-select" name="parUs0File" id="select-param-file">
+                            {% for file in parUs0Files %}
+                            <option value="{{ file }}">{{ file }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>           
+                <button type="submit" class="panel-actions__btn" id="btn-files">
+                    Выбрать
+                </button>
+            </form>
+        </div>
+    </div> 
+    <script src="/static/scripts/main.js"></script> 
+</body>
+</html>
